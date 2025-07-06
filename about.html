@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Synergy Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #e67817;
+            --primary-dark: #d16712;
+            --primary-light: #f8a866;
+            --primary-transparent: rgba(230, 120, 23, 0.05);
+            --secondary: #2a2a2a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(230, 120, 23, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--primary-dark);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(230, 120, 23, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 70px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--dark);
+            margin: 6px 0;
+            transition: var(--transition);
+        }
+
+        /* About Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%), url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 180px 0 100px;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background-color: var(--primary-transparent);
+            z-index: 0;
+        }
+
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: var(--primary-transparent);
+            z-index: 0;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-hero h1 span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+
+        /* Our Story Section */
+        .our-story {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .story-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .story-img {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .story-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .story-img:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Mission Vision Section */
+        .mission-vision {
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-vision::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: var(--primary-transparent);
+        }
+
+        .mission-vision-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .mission-card, .vision-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: var(--gray);
+        }
+
+        /* Industries Section */
+        .industries {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .industries-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .industry-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .industry-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .industry-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .industry-card:hover .industry-img img {
+            transform: scale(1.1);
+        }
+
+        .industry-content {
+            padding: 25px;
+        }
+
+        .industry-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .industry-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .industry-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .industry-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* Values Section */
+        .values {
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: var(--primary-transparent);
+        }
+
+        .values-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .values-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .values-title-group h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .values-title-group p {
+            color: var(--gray);
+            max-width: 500px;
+        }
+
+        .values-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .values-slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values-cards {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+        }
+
+        .value-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            flex: 0 0 calc(25% - 22.5px);
+            min-width: 250px;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-transparent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .value-icon i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .value-desc {
+            color: var(--gray);
+        }
+
+        .slider-nav {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .slider-nav:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .slider-nav i {
+            font-size: 1.2rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .slider-nav:hover i {
+            color: var(--white);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--white);
+            font-weight: 600;
+        }
+
+        .cta-btn:hover {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .cta-btn::before {
+            background-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 80px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        footer::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-logo-text span {
+            color: var(--primary);
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Social Media */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--white);
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .mobile-nav-buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hamburger Menu Animation */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .story-container,
+            .mission-vision-container {
+                grid-template-columns: 1fr;
+            }
+
+            .story-img {
+                order: -1;
+                margin-bottom: 30px;
+            }
+            
+            .value-card {
+                flex: 0 0 calc(33.333% - 20px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+            
+            .value-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-hero {
+                padding: 150px 0 80px;
+            }
+
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mission-vision-container {
+                grid-template-columns: 1fr;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .value-card {
+                flex: 0 0 calc(100% - 0px);
+            }
+            
+            .values-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .values-title-group p {
+                margin: 0 auto;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .about-hero-buttons .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        .industries-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .industries-title-group h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .industries-title-group p {
+            color: var(--gray);
+            max-width: 500px;
+        }
+
+        .industries-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .industries-slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industries-cards {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+        }
+
+        .industry-card {
+            flex: 0 0 calc(33.333% - 20px);
+            min-width: 300px;
+        }
+
+        @media (max-width: 1024px) {
+            .industry-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+            
+            .industries-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .industries-title-group p {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .industry-card {
+                flex: 0 0 calc(100% - 0px);
+            }
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* End of Responsive Styles */
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Synergy Solutions Logo">
+                    <div class="logo-text">Synergy <span>Solutions</span></div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="services.html" class="btn nav-btn">Our Services</a>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="mobile-nav-buttons">
+            <a href="services.html" class="btn">Our Services</a>
+        </div>
+    </div>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1 class="animate-fadeInUp">About <span>Synergy Solutions</span></h1>
+                <p class="animate-fadeInUp delay-1">We're a specialized recruitment agency connecting exceptional talent with leading companies in insurance, healthcare, pharmaceutical, and FMCG industries.</p>
+                <a href="#our-story" class="btn animate-fadeInUp delay-2">Discover Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="our-story" class="our-story">
+        <div class="container">
+            <div class="story-container">
+                <div class="story-content">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2023, Synergy Solutions began with one vision: to transform the recruitment process through personalized service and deep industry expertise. From humble beginnings, we’ve grown into a trusted talent acquisition partner for companies across the insurance, healthcare, pharmaceutical, and FMCG sectors.</p>
+                    <p>Early on, we recognized a gap in the market — the need for recruiters who truly understand the specialized requirements of insurance companies, brokers, healthcare providers, pharmaceutical firms, and FMCG brands. By focusing exclusively on these industries, we’ve developed deep-rooted expertise and built strong networks that allow us to connect the right talent with the right opportunities.</p>
+                    <p>Today, we continue to evolve and grow, but our commitment to personalized service, industry specialization, and ethical recruitment practices remains unchanged.</p>
+                </div>
+                <div class="story-img">
+                    <img src="images/permanet.avif" alt="Synergy Solutions Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Section -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mission-vision-container">
+                <div class="mission-card">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="card-title">Our Mission</h3>
+                    <p class="card-text">To revolutionize talent acquisition in specialized industries by providing personalized recruitment solutions that create meaningful connections between exceptional candidates and forward-thinking companies.</p>
+                    <p class="card-text">We strive to understand the unique needs of each client and candidate, ensuring perfect matches that drive success and growth for all parties involved.</p>
+                </div>
+                <div class="vision-card">
+                    <div class="card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="card-title">Our Vision</h3>
+                    <p class="card-text">To be the most trusted recruitment partner in the insurance, healthcare, pharmaceutical, and FMCG industries, known for our expertise, integrity, and the lasting value we create for our clients and candidates.</p>
+                    <p class="card-text">We envision a future where every organization has access to the specialized talent they need to thrive, and every professional can find fulfilling work that matches their skills and aspirations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="industries" class="industries">
+        <div class="container">
+            <div class="industries-container">
+                <div class="industries-header">
+                    <div class="industries-title-group">
+                        <h2 class="section-title">Our Industry Specializations</h2>
+                        <p class="section-subtitle">We focus exclusively on these key industries, allowing us to develop deep expertise and extensive networks.</p>
+                    </div>
+                    <div class="industries-nav">
+                        <div class="slider-nav prev" id="industriesPrevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="slider-nav next" id="industriesNextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="industries-slider-container">
+                    <div class="industries-cards" id="industriesCards">
+                        <div class="industry-card">
+                            <div class="industry-img">
+                                <img src="images/gi.avif" alt="General Insurance">
+                            </div>
+                            <div class="industry-content">
+                                <h3 class="industry-title">General Insurance</h3>
+                                <p class="industry-desc">We connect talented professionals with leading general insurance companies across all specialties.</p>
+                                <div class="industry-features">
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Property & Casualty</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Auto Insurance</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Home Insurance</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Commercial Insurance</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="industry-card">
+                            <div class="industry-img">
+                                <img src="images/ib.avif" alt="Insurance Brokers">
+                            </div>
+                            <div class="industry-content">
+                                <h3 class="industry-title">Insurance Brokers</h3>
+                                <p class="industry-desc">We help insurance brokerages find skilled professionals who can drive business growth.</p>
+                                <div class="industry-features">
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Commercial Brokers</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Personal Lines Brokers</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Specialty Risk Brokers</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Employee Benefits</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="industry-card">
+                            <div class="industry-img">
+                                <img src="images/health.avif" alt="Healthcare">
+                            </div>
+                            <div class="industry-content">
+                                <h3 class="industry-title">Healthcare</h3>
+                                <p class="industry-desc">We source top talent for healthcare providers across various medical specialties.</p>
+                                <div class="industry-features">
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Hospitals & Clinics</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Medical Practices</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Long-term Care</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Healthcare Administration</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="industry-card">
+                            <div class="industry-img">
+                                <img src="images/pharma.avif" alt="Pharmaceutical">
+                            </div>
+                            <div class="industry-content">
+                                <h3 class="industry-title">Pharmaceutical</h3>
+                                <p class="industry-desc">We connect pharmaceutical companies with specialized professionals across all functions.</p>
+                                <div class="industry-features">
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Research & Development</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Clinical Research</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Regulatory Affairs</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Sales & Marketing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="industry-card">
+                            <div class="industry-img">
+                                <img src="images/fmcg.avif" alt="FMCG">
+                            </div>
+                            <div class="industry-content">
+                                <h3 class="industry-title">FMCG</h3>
+                                <p class="industry-desc">We recruit for fast-moving consumer goods companies across various product categories.</p>
+                                <div class="industry-features">
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Food & Beverage</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Personal Care</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Household Products</span>
+                                    </div>
+                                    <div class="industry-feature">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span>Consumer Electronics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">These principles guide everything we do and define who we are as an organization.</p>
+            
+            <div class="values-container">
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="value-title">Integrity</h3>
+                        <p class="value-desc">We operate with honesty and transparency in all our interactions, building trust with clients and candidates alike.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="value-title">Expertise</h3>
+                        <p class="value-desc">We continuously develop our industry knowledge to provide informed, valuable guidance to our clients and candidates.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="value-title">Partnership</h3>
+                        <p class="value-desc">We build lasting relationships based on mutual respect, understanding, and a commitment to shared success.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="value-title">Results</h3>
+                        <p class="value-desc">We are driven by outcomes, focusing on delivering tangible value and measurable success for our clients and candidates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-container">
+                <h2>Ready to Find Your Perfect Match?</h2>
+                <p>Whether you're looking to hire top talent or find your dream job in insurance, healthcare, pharmaceuticals, or FMCG, we're here to help.</p>
+                <a href="contact.html" class="btn cta-btn">Contact Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Synergy Solutions Logo">
+                        <div class="footer-logo-text">Synergy <span>Solutions</span></div>
+                    </div>
+                    <p>Talent Acquisition & HR Solutions for businesses of all sizes. We connect the right people with the right opportunities.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Permanent Staffing</a></li>
+                        <li><a href="services.html">Global Hiring</a></li>
+                        <li><a href="services.html">Executive Search</a></li>
+                        <li><a href="services.html">HR Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Synergy Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('overlay');
+        const body = document.body;
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        overlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            body.style.overflow = '';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                body.style.overflow = '';
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Industries Slider
+        const industriesCards = document.getElementById('industriesCards');
+        const industriesPrevBtn = document.getElementById('industriesPrevBtn');
+        const industriesNextBtn = document.getElementById('industriesNextBtn');
+
+        let industriesSlideIndex = 0;
+        const industryCardWidth = () => {
+            // Get the width of a single card including margins
+            const card = document.querySelector('.industry-card');
+            const style = window.getComputedStyle(card);
+            const width = card.offsetWidth + 
+                        parseInt(style.marginLeft || 0) + 
+                        parseInt(style.marginRight || 0) + 30; // 30 is the gap
+            return width;
+        };
+
+        const industriesPerView = () => {
+            // Determine how many cards are visible based on screen width
+            if (window.innerWidth < 768) return 1;
+            if (window.innerWidth < 1024) return 2;
+            return 3;
+        };
+
+        const industriesTotalSlides = () => {
+            return document.querySelectorAll('.industry-card').length - industriesPerView();
+        };
+
+        const updateIndustriesSlider = () => {
+            const width = industryCardWidth();
+            industriesCards.style.transform = `translateX(-${industriesSlideIndex * width}px)`;
+            
+            // Update button states
+            industriesPrevBtn.style.opacity = industriesSlideIndex === 0 ? '0.5' : '1';
+            industriesNextBtn.style.opacity = industriesSlideIndex >= industriesTotalSlides() ? '0.5' : '1';
+        };
+
+        industriesNextBtn.addEventListener('click', () => {
+            if (industriesSlideIndex < industriesTotalSlides()) {
+                industriesSlideIndex++;
+                updateIndustriesSlider();
+            }
+        });
+
+        industriesPrevBtn.addEventListener('click', () => {
+            if (industriesSlideIndex > 0) {
+                industriesSlideIndex--;
+                updateIndustriesSlider();
+            }
+        });
+
+        // Animate elements when they come into view
+        window.onload = function() {
+            const animateElements = document.querySelectorAll('.animate-fadeInUp');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animateElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+            
+            // Initialize industries slider
+            updateIndustriesSlider();
+        };
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize industries slider on resize
+        window.addEventListener('resize', () => {
+            // Reset to first slide on resize
+            industriesSlideIndex = 0;
+            updateIndustriesSlider();
+        });
+    </script>
+</body>
+</html>

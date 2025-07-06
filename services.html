@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Synergy Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #e67817;
+            --primary-dark: #d16712;
+            --primary-light: #f8a866;
+            --primary-transparent: rgba(230, 120, 23, 0.05);
+            --secondary: #2a2a2a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(230, 120, 23, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-dark);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(230, 120, 23, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 70px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.85rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            margin: 6px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* Services Hero Section */
+        .services-hero {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,168,102,0.1) 100%), 
+                        url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding: 200px 0 120px;
+            overflow: hidden;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-transparent) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .services-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -200px;
+            left: -200px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-transparent) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .services-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .services-hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .services-hero h1 span {
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+        }
+
+        .services-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Services Grid Section */
+        .services-grid {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light) 100%);
+            position: relative;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(230, 120, 23, 0.1);
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--primary);
+        }
+
+        .service-header {
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--white) 0%, rgba(248,168,102,0.02) 100%);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 15px 35px rgba(230, 120, 23, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .service-card:hover .service-icon::before {
+            opacity: 1;
+            animation: shine 0.6s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .service-icon i {
+            font-size: 2.2rem;
+            color: var(--white);
+            z-index: 1;
+        }
+
+        .service-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-subtitle {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .service-content {
+            padding: 0 30px 40px;
+        }
+
+        .service-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .service-features {
+            margin-bottom: 30px;
+        }
+
+        .service-features h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .service-features h4::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            font-size: 1rem;
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Industries Section */
+        .industries-section {
+            background: var(--white);
+            position: relative;
+        }
+
+        .industries-grid {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+            margin-top: 60px;
+        }
+
+        .industry-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+        }
+
+        .industry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .industry-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .industry-card:hover .industry-img img {
+            transform: scale(1.1);
+        }
+
+        .industry-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, var(--primary-transparent) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .industry-card:hover .industry-img::after {
+            opacity: 1;
+        }
+
+        .industry-content {
+            padding: 30px;
+        }
+
+        .industry-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .industry-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--primary);
+            border: 3px solid var(--white);
+            font-weight: 700;
+            padding: 16px 40px;
+            font-size: 1rem;
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        .cta-btn::before {
+            background: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(230, 120, 23, 0.05);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-logo-text span {
+            color: var(--primary);
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 1000;
+            padding: 100px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .mobile-nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 1.1rem;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .mobile-nav-buttons {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hamburger Menu Animation */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .animate-fadeInLeft {
+            animation: fadeInLeft 0.8s ease forwards;
+        }
+
+        .animate-fadeInRight {
+            animation: fadeInRight 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1.0s; }
+
+        /* Slider Navigation Styles */
+        .services-header,
+        .industries-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .services-nav,
+        .industries-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .services-slider-container,
+        .industries-slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-container,
+        .industries-grid {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card,
+        .industry-card {
+            flex: 0 0 calc(33.333% - 20px);
+            min-width: 300px;
+        }
+
+        .slider-nav {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            border: 2px solid var(--light-gray);
+        }
+
+        .slider-nav:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .slider-nav i {
+            font-size: 1.2rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .slider-nav:hover i {
+            color: var(--white);
+        }
+
+        .slider-nav.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .services-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .service-card,
+            .industry-card {
+                flex: 0 0 calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .services-hero {
+                padding: 180px 0 100px;
+            }
+
+            .services-hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .services-hero {
+                padding: 160px 0 80px;
+                background-attachment: scroll;
+            }
+
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .service-card,
+            .industry-card {
+                flex: 0 0 100%;
+            }
+    
+            .services-header,
+            .industries-header {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .services-hero h1 {
+                font-size: 2rem;
+            }
+
+            .services-hero p {
+                font-size: 1.1rem;
+            }
+
+            .service-header {
+                padding: 30px 20px 25px;
+            }
+
+            .service-content {
+                padding: 0 20px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Synergy Solutions Logo">
+                    <div class="logo-text">Synergy <span>Solutions</span></div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="contact.html" class="btn nav-btn">Get Started</a>
+                </div>
+                <button class="menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="mobile-nav-buttons">
+            <a href="contact.html" class="btn">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Services Hero Section -->
+    <section class="services-hero">
+        <div class="container">
+            <div class="services-hero-content">
+                <h1 class="animate-fadeInUp">Our <span>Services</span></h1>
+                <p class="animate-fadeInUp delay-1">Comprehensive talent acquisition and HR solutions tailored to meet your specific business needs across multiple industries and organizational levels.</p>
+                <a href="#services-grid" class="btn animate-fadeInUp delay-2">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section id="services-grid" class="services-grid">
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <p class="section-subtitle">From permanent staffing to executive search, we provide end-to-end recruitment solutions that drive your business forward and help you build exceptional teams.</p>
+            <div class="services-header">
+                <div class="services-nav">
+                    <div class="slider-nav prev" id="servicesPrevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="slider-nav next" id="servicesNextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="services-slider-container">
+                <div class="services-container" id="servicesCards">
+                    <!-- Permanent Staffing -->
+                    <div class="service-card animate-fadeInUp">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="service-title">Permanent Staffing</h3>
+                            <p class="service-subtitle">Building Your Core Team</p>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Find the perfect long-term additions to your team with our comprehensive permanent staffing solutions. We specialize in identifying candidates who align with your company culture and long-term strategic goals.</p>
+                            <div class="service-features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Comprehensive candidate screening & assessment</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Cultural fit evaluation & team integration</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">90-day replacement guarantee</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Post-placement support & follow-up</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Global Hiring -->
+                    <div class="service-card animate-fadeInUp delay-1">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="service-title">Global Hiring</h3>
+                            <p class="service-subtitle">Breaking Boundaries, Building Teams</p>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Expand your talent pool globally with our international recruitment services. We help you navigate cross-border hiring complexities and find the best talent worldwide, regardless of location.</p>
+                            <div class="service-features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">International talent sourcing & recruitment</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Visa & immigration support services</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Cross-cultural integration programs</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Global compliance management</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Executive Search -->
+                    <div class="service-card animate-fadeInUp delay-2">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3 class="service-title">Executive Search</h3>
+                            <p class="service-subtitle">Finding Leadership Talent</p>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Specialized recruitment for senior leadership and executive positions. Our executive search process ensures you find leaders who can drive your organization's strategic vision and deliver exceptional results.</p>
+                            <div class="service-features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">C-suite & VP level executive searches</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Leadership assessment & evaluation</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Confidential search processes</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Market intelligence & salary reports</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HR Services -->
+                    <div class="service-card animate-fadeInUp delay-3">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="service-title">HR Services</h3>
+                            <p class="service-subtitle">Comprehensive HR Solutions</p>
+                        </div>
+                        <div class="service-content">
+                            <p class="service-description">Comprehensive HR policies and services tailored to your business needs. Stay compliant, structured, and focused while we handle your human resources requirements and strategic initiatives.</p>
+                            <div class="service-features">
+                                <h4>Key Features:</h4>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">HR policy development & implementation</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Compliance management & auditing</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Employee handbook creation</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">Strategic HR consulting services</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries-section">
+        <div class="container">
+            <h2 class="section-title">Industries We Serve</h2>
+            <p class="section-subtitle">Specialized expertise across key industries with deep understanding of sector-specific requirements and market dynamics.</p>
+            <div class="industries-header">
+                <div class="industries-nav">
+                    <div class="slider-nav prev" id="industriesPrevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="slider-nav next" id="industriesNextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="industries-slider-container">
+                <div class="industries-grid" id="industriesCards">
+                    <div class="industry-card animate-fadeInUp">
+                        <div class="industry-img">
+                            <img src="images/gi.avif" alt="General Insurance">
+                        </div>
+                        <div class="industry-content">
+                            <h3 class="industry-title">General Insurance</h3>
+                            <p class="industry-desc">Property, casualty, auto, and commercial insurance companies across all lines of business including underwriting, claims, and risk management.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="industry-card animate-fadeInUp delay-1">
+                        <div class="industry-img">
+                            <img src="images/ib.avif" alt="Insurance Brokers">
+                        </div>
+                        <div class="industry-content">
+                            <h3 class="industry-title">Insurance Brokers</h3>
+                            <p class="industry-desc">Commercial and personal lines brokers, specialty risk brokers, and employee benefits consultants across all brokerage specialties.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="industry-card animate-fadeInUp delay-2">
+                        <div class="industry-img">
+                            <img src="images/health.avif" alt="Healthcare Industry">
+                        </div>
+                        <div class="industry-content">
+                            <h3 class="industry-title">Healthcare</h3>
+                            <p class="industry-desc">Hospitals, clinics, medical practices, and healthcare administration across all specialties including nursing, medical technology, and healthcare management.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="industry-card animate-fadeInUp delay-3">
+                        <div class="industry-img">
+                            <img src="images/pharma.avif" alt="Pharmaceutical Industry">
+                        </div>
+                        <div class="industry-content">
+                            <h3 class="industry-title">Pharmaceutical</h3>
+                            <p class="industry-desc">Research, development, clinical trials, regulatory affairs, and commercial operations across biotechnology and pharmaceutical companies worldwide.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="industry-card animate-fadeInUp delay-4">
+                        <div class="industry-img">
+                            <img src="images/fmcg.avif" alt="FMCG Industry">
+                        </div>
+                        <div class="industry-content">
+                            <h3 class="industry-title">FMCG</h3>
+                            <p class="industry-desc">Fast-moving consumer goods across food, beverage, personal care, and household products with expertise in retail and distribution channels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-container">
+                <h2>Ready to Transform Your Hiring?</h2>
+                <p>Let's discuss how our services can help you find the perfect talent or advance your career to the next level. Our expert team is ready to deliver results.</p>
+                <a href="contact.html" class="btn cta-btn">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Synergy Solutions Logo">
+                        <div class="footer-logo-text">Synergy <span>Solutions</span></div>
+                    </div>
+                    <p>Talent Acquisition & HR Solutions for businesses of all sizes. We connect the right people with the right opportunities to drive organizational success.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services-grid">Permanent Staffing</a></li>
+                        <li><a href="#services-grid">Global Hiring</a></li>
+                        <li><a href="#services-grid">Executive Search</a></li>
+                        <li><a href="#services-grid">HR Services</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+               <p>&copy; <script>document.write(new Date().getFullYear())</script> Synergy Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('overlay');
+        const body = document.body;
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        overlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            body.style.overflow = '';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                body.style.overflow = '';
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animate elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Add stagger effect for service cards
+                    if (entry.target.classList.contains('service-card')) {
+                        const cards = document.querySelectorAll('.service-card');
+                        cards.forEach((card, index) => {
+                            if (card === entry.target) {
+                                card.style.animationDelay = `${index * 0.2}s`;
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        window.addEventListener('load', () => {
+            const animateElements = document.querySelectorAll('.animate-fadeInUp, .animate-fadeInLeft, .animate-fadeInRight');
+            
+            animateElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(element);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Enhanced hover effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+                card.style.boxShadow = '0 25px 50px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+                card.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.services-hero');
+            const speed = scrolled * 0.5;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Services Slider
+        const servicesCards = document.getElementById('servicesCards');
+        const servicesPrevBtn = document.getElementById('servicesPrevBtn');
+        const servicesNextBtn = document.getElementById('servicesNextBtn');
+
+        let servicesSlideIndex = 0;
+
+        const getServicesCardWidth = () => {
+            const card = document.querySelector('.service-card');
+            const style = window.getComputedStyle(card);
+            return card.offsetWidth + parseInt(style.marginRight || 0) + 30;
+        };
+
+        const getServicesPerView = () => {
+            if (window.innerWidth < 768) return 1;
+            if (window.innerWidth < 1024) return 2;
+            return 3;
+        };
+
+        const getServicesTotalSlides = () => {
+            return Math.max(0, document.querySelectorAll('.service-card').length - getServicesPerView());
+        };
+
+        const updateServicesSlider = () => {
+            const width = getServicesCardWidth();
+            servicesCards.style.transform = `translateX(-${servicesSlideIndex * width}px)`;
+            
+            servicesPrevBtn.classList.toggle('disabled', servicesSlideIndex === 0);
+            servicesNextBtn.classList.toggle('disabled', servicesSlideIndex >= getServicesTotalSlides());
+        };
+
+        servicesNextBtn.addEventListener('click', () => {
+            if (servicesSlideIndex < getServicesTotalSlides()) {
+                servicesSlideIndex++;
+                updateServicesSlider();
+            }
+        });
+
+        servicesPrevBtn.addEventListener('click', () => {
+            if (servicesSlideIndex > 0) {
+                servicesSlideIndex--;
+                updateServicesSlider();
+            }
+        });
+
+        // Industries Slider
+        const industriesCards = document.getElementById('industriesCards');
+        const industriesPrevBtn = document.getElementById('industriesPrevBtn');
+        const industriesNextBtn = document.getElementById('industriesNextBtn');
+
+        let industriesSlideIndex = 0;
+
+        const getIndustriesCardWidth = () => {
+            const card = document.querySelector('.industry-card');
+            if (!card) return 300; // fallback width
+            const style = window.getComputedStyle(card);
+            return card.offsetWidth + parseInt(style.marginRight || 0) + 30;
+        };
+
+        const getIndustriesPerView = () => {
+            if (window.innerWidth < 768) return 1;
+            if (window.innerWidth < 1024) return 2;
+            return 3;
+        };
+
+        const getIndustriesTotalSlides = () => {
+            return Math.max(0, document.querySelectorAll('.industry-card').length - getIndustriesPerView());
+        };
+
+        const updateIndustriesSlider = () => {
+            const width = getIndustriesCardWidth();
+            industriesCards.style.transform = `translateX(-${industriesSlideIndex * width}px)`;
+            
+            industriesPrevBtn.classList.toggle('disabled', industriesSlideIndex === 0);
+            industriesNextBtn.classList.toggle('disabled', industriesSlideIndex >= getIndustriesTotalSlides());
+        };
+
+        industriesNextBtn.addEventListener('click', () => {
+            if (industriesSlideIndex < getIndustriesTotalSlides()) {
+                industriesSlideIndex++;
+                updateIndustriesSlider();
+            }
+        });
+
+        industriesPrevBtn.addEventListener('click', () => {
+            if (industriesSlideIndex > 0) {
+                industriesSlideIndex--;
+                updateIndustriesSlider();
+            }
+        });
+
+        // Initialize sliders
+        updateServicesSlider();
+        updateIndustriesSlider();
+
+        // Update sliders on window resize
+        window.addEventListener('resize', () => {
+            servicesSlideIndex = 0;
+            industriesSlideIndex = 0;
+            updateServicesSlider();
+            updateIndustriesSlider();
+        });
+    </script>
+</body>
+</html>
